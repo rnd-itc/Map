@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מפת ישראל – סימון יישובים לפי שנות לימוד</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap">
+    <header id="topbar">
+      <div id="year-btns">
+        <button class="yr-btn active" id="yr1-btn" onclick="setYear(1)">
+          <div class="yr-dot" style="background:#D84F2A"></div>שנה א
+        </button>
+        <button class="yr-btn" id="yr2-btn" onclick="setYear(2)">
+          <div class="yr-dot" style="background:#1B7FC4"></div>שנה ב
+        </button>
+        <button class="yr-btn" id="yr3-btn" onclick="setYear(3)">
+          <div class="yr-dot" style="background:#7B44A0"></div>שנה ג
+        </button>
+      </div>
+      <div id="search-row">
+        <input type="text" id="isr-s" placeholder="חיפוש יישוב..." 
+               onkeydown="if(event.key==='Enter')doSearch()">
+        <button onclick="doSearch()">הוסף</button>
+      </div>
+      <button class="clear-btn" onclick="clearAll()">נקה הכל</button>
+    </header>
+
+    <div id="body">
+      <aside id="sidebar">
+        <div class="sb-hd">
+          <span>סומנו (<span id="cnt">0</span>)</span>
+          <button class="text-btn" onclick="clearAll()">נקה</button>
+        </div>
+        <div id="marked-list">
+          <div class="empty-msg">לחץ על המפה או על יישוב</div>
+        </div>
+        <div class="sb-hd" style="border-top:1px solid var(--border)">יישובים</div>
+        <div id="city-list"></div>
+      </aside>
+      <div id="map"></div>
+    </div>
+
+    <div id="filters">
+      <button class="ft-btn" data-t="c" onclick="toggleType('c')">
+        <div class="ft-dot" style="background:#0A2342"></div>ערים
+      </button>
+      <button class="ft-btn" data-t="a" onclick="toggleType('a')">
+        <div class="ft-dot" style="background:#b03050"></div>ערבי
+      </button>
+      <button class="ft-btn" data-t="b" onclick="toggleType('b')">
+        <div class="ft-dot" style="background:#c06010"></div>בדואי
+      </button>
+      <button class="ft-btn" data-t="d" onclick="toggleType('d')">
+        <div class="ft-dot" style="background:#5545b0"></div>דרוזי
+      </button>
+      <button class="ft-btn" data-t="ci" onclick="toggleType('ci')">
+        <div class="ft-dot" style="background:#2D8A50"></div>צ׳רקסי
+      </button>
+      <button class="ft-btn" data-t="k" onclick="toggleType('k')">
+        <div class="ft-dot" style="background:#0F6E56"></div>קיבוץ
+      </button>
+      <button class="ft-btn" data-t="m" onclick="toggleType('m')">
+        <div class="ft-dot" style="background:#185FA5"></div>מושב
+      </button>
+      <button class="ft-btn" data-t="s" onclick="toggleType('s')">
+        <div class="ft-dot" style="background:#5F5E5A"></div>ישוב
+      </button>
+    </div>
+
+    <footer id="stats">
+      <div class="st-item"><div class="st-dot" style="background:#D84F2A"></div><span id="c1">שנה א: 0</span></div>
+      <div class="st-item"><div class="st-dot" style="background:#1B7FC4"></div><span id="c2">שנה ב: 0</span></div>
+      <div class="st-item"><div class="st-dot" style="background:#7B44A0"></div><span id="c3">שנה ג: 0</span></div>
+      <button class="text-btn" style="margin-right:auto" onclick="exportData()">ייצא JSON</button>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/settlements.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
